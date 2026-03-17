@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Funding — One Click Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal:     #0D9488;
+    --teal-d:   #0F766E;
+    --teal-t:   #F0FDF9;
+    --teal-b:   #99F6E4;
+    --ink:      #111827;
+    --ink2:     #1F2937;
+    --muted:    #6B7280;
+    --hint:     #9CA3AF;
+    --surf:     #F9FAFB;
+    --line:     #E5E7EB;
+    --white:    #FFFFFF;
+    --yes:      #065F46;
+    --yes-t:    #ECFDF5;
+    --yes-b:    #6EE7B7;
+    --gold:     #D97706;
+    --gold-t:   #FFFBEB;
+    --font-body: 'DM Sans', sans-serif;
+    --font-disp: 'Fraunces', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+
+  /* ── NAV ──────────────────────────────────────── */
+  nav {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: var(--white);
+    border-bottom: 0.5px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark {
+    width: 30px; height: 30px; background: var(--teal); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .logo-text { font-size: 17px; font-weight: 500; letter-spacing: -.3px; color: var(--ink); font-family: var(--font-body); }
+  .logo-text span { color: var(--teal); }
+  .nav-back {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 7px; border: 0.5px solid var(--line);
+    transition: color .15s, border-color .15s;
+  }
+  .nav-back:hover { color: var(--ink); border-color: var(--teal-b); }
+  .nav-back svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    background: var(--ink2);
+    padding: 72px 40px 0;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 64px;
+    align-items: end;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 24px;
+    right: -20px;
+    font-family: var(--font-disp);
+    font-size: 200px;
+    font-weight: 600;
+    color: rgba(255,255,255,.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-left { padding-bottom: 64px; position: relative; z-index: 1; }
+
+  .yes-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--yes-t);
+    border: 0.5px solid var(--yes-b);
+    border-radius: 99px;
+    padding: 6px 16px;
+    margin-bottom: 28px;
+  }
+  .yes-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--yes);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .6; transform: scale(.85); }
+  }
+  .yes-badge span { font-size: 12px; font-weight: 500; color: var(--yes); letter-spacing: .03em; }
+
+  .hero h1 {
+    font-family: var(--font-disp);
+    font-size: 56px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal-b);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,.55);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 460px;
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,.5);
+  }
+  .trust-check {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(110,231,183,.15);
+    border: 0.5px solid rgba(110,231,183,.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .trust-check svg { width: 10px; height: 10px; stroke: var(--yes-b); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── APPLICATION FORM ─────────────────────────── */
+  .form-panel {
+    background: var(--white);
+    border-radius: 16px 16px 0 0;
+    padding: 36px 32px 0;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 -8px 40px rgba(0,0,0,.25);
+  }
+
+  .form-header { margin-bottom: 28px; }
+  .form-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: -.2px;
+  }
+  .form-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .step-indicator {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .step-dot {
+    height: 4px;
+    border-radius: 99px;
+    flex: 1;
+    background: var(--line);
+    transition: background .3s;
+  }
+  .step-dot.active { background: var(--teal); }
+  .step-dot.done { background: var(--teal-b); }
+
+  .form-step { display: none; }
+  .form-step.visible { display: block; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .field-row.single { grid-template-columns: 1fr; }
+  .field-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .req { color: var(--teal); font-size: 11px; }
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 0.5px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    width: 100%;
+    appearance: none;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--hint); }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13,148,136,.1);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field-hint { font-size: 11px; color: var(--hint); line-height: 1.4; }
+
+  .range-group { margin-bottom: 14px; }
+  .range-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .range-label { font-size: 12px; font-weight: 500; color: var(--ink2); }
+  .range-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--teal);
+    background: var(--teal-t);
+    padding: 3px 10px;
+    border-radius: 99px;
+    border: 0.5px solid var(--teal-b);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--teal);
+    height: 4px;
+    cursor: pointer;
+  }
+  .range-ends {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--hint);
+    margin-top: 5px;
+  }
+
+  .radio-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .radio-label { font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 4px; }
+  .radio-options { display: flex; gap: 8px; flex-wrap: wrap; }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 0.5px solid var(--line);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--ink2);
+    transition: border-color .15s, background .15s;
+    user-select: none;
+  }
+  .radio-opt input[type="radio"] { display: none; }
+  .radio-opt.selected {
+    border-color: var(--teal);
+    background: var(--teal-t);
+    color: var(--teal-d);
+    font-weight: 500;
+  }
+  .radio-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: border-color .15s;
+  }
+  .radio-opt.selected .radio-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+  .radio-opt.selected .radio-dot::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .form-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 20px 0 28px;
+    border-top: 0.5px solid var(--line);
+  }
+  .btn-next {
+    flex: 1;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 13px 0;
+    border-radius: 9px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-next:hover { background: var(--teal-d); }
+  .btn-back-form {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    border: 0.5px solid var(--line);
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .btn-back-form:hover { color: var(--ink); border-color: var(--teal-b); }
+
+  .form-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--hint);
+    padding-bottom: 20px;
+  }
+  .form-security svg { width: 12px; height: 12px; stroke: var(--hint); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── SUCCESS STATE ────────────────────────────── */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 40px 0 48px;
+  }
+  .success-state.visible { display: block; }
+  .success-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--yes-t); border: 0.5px solid var(--yes-b);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .success-icon svg { width: 24px; height: 24px; stroke: var(--yes); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .success-title { font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .success-sub { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 280px; margin: 0 auto; }
+
+  /* ── WHY THIS WORKS ───────────────────────────── */
+  .why-section {
+    padding: 64px 40px;
+    background: var(--surf);
+    border-bottom: 0.5px solid var(--line);
+  }
+  .why-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .why-title {
+    font-family: var(--font-disp);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -.3px;
+    margin-bottom: 10px;
+    max-width: 480px;
+    line-height: 1.2;
+  }
+  .why-title em { font-style: italic; color: var(--teal); }
+  .why-sub {
+    font-size: 15px; color: var(--muted); line-height: 1.65;
+    margin-bottom: 40px; max-width: 520px;
+  }
+  .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .why-card {
+    background: var(--white);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .why-num {
+    font-family: var(--font-disp);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--teal-b);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .why-card-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .why-card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── WHO IT IS FOR ────────────────────────────── */
+  .who-section {
+    padding: 64px 40px;
+    background: var(--white);
+    border-bottom: 0.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .who-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .who-title {
+    font-family: var(--font-disp);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -.3px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .who-desc { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+  .who-list { display: flex; flex-direction: column; gap: 12px; }
+  .who-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+  .who-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--teal-t); border: 0.5px solid var(--teal-b);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .who-check svg { width: 11px; height: 11px; stroke: var(--teal); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .who-not {
+    background: var(--surf);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .who-not-title {
+    font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .who-not-list { display: flex; flex-direction: column; gap: 10px; }
+  .who-not-item {
+    font-size: 13px; color: var(--muted); line-height: 1.55;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .cross-icon {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #FFF1F2; border: 0.5px solid #FECDD3;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .cross-icon svg { width: 9px; height: 9px; stroke: #BE123C; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── RATES STRIP ──────────────────────────────── */
+  .rates-strip {
+    background: var(--ink2);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 0;
+    border-bottom: 0.5px solid rgba(255,255,255,.06);
+  }
+  .rate-item {
+    padding: 0 32px;
+    border-right: 0.5px solid rgba(255,255,255,.08);
+    text-align: center;
+  }
+  .rate-item:first-child { padding-left: 0; }
+  .rate-item:last-child { border-right: none; }
+  .rate-val {
+    font-family: var(--font-disp);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--teal-b);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .rate-label { font-size: 12px; color: rgba(255,255,255,.4); line-height: 1.4; }
+
+  /* ── BOTTOM CTA ───────────────────────────────── */
+  .bottom-cta {
+    background: var(--teal);
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .bottom-cta h2 {
+    font-family: var(--font-disp);
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -.3px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .bottom-cta h2 em { font-style: italic; color: var(--teal-b); }
+  .bottom-cta p {
+    font-size: 16px;
+    color: rgba(255,255,255,.65);
+    margin-bottom: 28px;
+    line-height: 1.65;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-apply-big {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    padding: 15px 36px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--teal-d);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background .15s;
+  }
+  .btn-apply-big:hover { background: var(--teal-t); }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .footer-mark {
+    width: 24px; height: 24px; background: var(--teal); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-mark svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .footer-name { font-size: 13px; color: rgba(255,255,255,.4); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,.3); text-decoration: none; transition: color .15s; }
+  .footer-links a:hover { color: rgba(255,255,255,.6); }
+
+  /* ── RESPONSIVE ───────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding: 52px 24px 0; gap: 40px; }
+    .hero-bg-text { display: none; }
+    .form-panel { border-radius: 16px; margin-bottom: 48px; }
+    .who-section { grid-template-columns: 1fr; gap: 32px; padding: 40px 24px; }
+    .rates-strip { grid-template-columns: repeat(2,1fr); gap: 24px; padding: 32px 24px; }
+    .rate-item { border-right: none; padding: 0; }
+    .why-section, .bottom-cta { padding: 48px 24px; }
+    .why-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; padding: 24px; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; }
+    .hero h1 { font-size: 38px; }
+    .hero { padding: 40px 20px 0; }
+    .form-panel { padding: 28px 20px 0; }
+    .field-row { grid-template-columns: 1fr; }
+    .field-row.triple { grid-template-columns: 1fr; }
+    .rates-strip { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── FADE IN ──────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left  { animation: fadeUp .6s ease both; }
+  .form-panel { animation: fadeUp .6s .15s ease both; }
+  .yes-badge  { animation: fadeUp .5s .05s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 16 16"><path d="M2 9L6 13L14 4"/></svg></div>
+    <div class="logo-text">one<span>click</span>advisor</div>
+  </a>
+  <a href="/finance" class="nav-back">
+    <svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5"/></svg>
+    Back to finance
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">YES.</div>
+
+  <div class="hero-left">
+    <div class="yes-badge">
+      <div class="yes-dot"></div>
+      <span>Business funding available now</span>
+    </div>
+    <h1>The lender<br>that says<br><em>yes.</em></h1>
+    <p class="hero-sub">Traditional banks turn down most small business and startup applications. We work with lenders built for entrepreneurs — flexible terms, fast decisions, and funding for businesses that do not fit the standard mold.</p>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 10 10"><path d="M2 5.5L4 7.5L8 3"/></svg></div>
+        No perfect credit required
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 10 10"><path d="M2 5.5L4 7.5L8 3"/></svg></div>
+        Startups welcome
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 10 10"><path d="M2 5.5L4 7.5L8 3"/></svg></div>
+        Decision in 24 to 48 hours
+      </div>
+      <div class="trust-item">
+        <div class="trust-check"><svg viewBox="0 0 10 10"><path d="M2 5.5L4 7.5L8 3"/></svg></div>
+        Funds in as little as 5 days
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION FORM PANEL -->
+  <div class="form-panel" id="formPanel">
+
+    <div id="formContent">
+      <div class="form-header">
+        <div class="form-title">Apply for funding</div>
+        <div class="form-sub">3 steps, takes about 4 minutes. No impact to your credit score.</div>
+      </div>
+
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+      </div>
+
+      <!-- STEP 1: Business basics -->
+      <div class="form-step visible" id="step1">
+        <div class="field-row">
+          <div class="field">
+            <label>First name <span class="req">*</span></label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="field">
+            <label>Last name <span class="req">*</span></label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field">
+            <label>Business name <span class="req">*</span></label>
+            <input type="text" placeholder="Your business name">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Business email <span class="req">*</span></label>
+            <input type="email" placeholder="you@yourbusiness.com">
+          </div>
+          <div class="field">
+            <label>Phone number <span class="req">*</span></label>
+            <input type="tel" placeholder="(555) 000-0000">
+          </div>
+        </div>
+        <div class="radio-group">
+          <div class="radio-label">Business type <span class="req">*</span></div>
+          <div class="radio-options" id="bizTypeGroup">
+            <label class="radio-opt" onclick="selectRadio(this,'bizType')"><input type="radio" name="bizType" value="llc"><div class="radio-dot"></div>LLC</label>
+            <label class="radio-opt" onclick="selectRadio(this,'bizType')"><input type="radio" name="bizType" value="corp"><div class="radio-dot"></div>Corporation</label>
+            <label class="radio-opt" onclick="selectRadio(this,'bizType')"><input type="radio" name="bizType" value="sole"><div class="radio-dot"></div>Sole proprietor</label>
+            <label class="radio-opt" onclick="selectRadio(this,'bizType')"><input type="radio" name="bizType" value="partner"><div class="radio-dot"></div>Partnership</label>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-next" onclick="goStep(2)">Continue to funding details</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Funding details -->
+      <div class="form-step" id="step2">
+        <div class="range-group">
+          <div class="range-label-row">
+            <span class="range-label">How much funding do you need? <span class="req">*</span></span>
+            <span class="range-val" id="amountVal">$50,000</span>
+          </div>
+          <input type="range" min="5000" max="500000" step="5000" value="50000"
+            oninput="updateRange(this,'amountVal','$','')">
+          <div class="range-ends"><span>$5,000</span><span>$500,000+</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Years in business <span class="req">*</span></label>
+            <select>
+              <option value="">Select one</option>
+              <option>Less than 1 year</option>
+              <option>1 to 2 years</option>
+              <option>2 to 5 years</option>
+              <option>5 or more years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Annual revenue (estimate) <span class="req">*</span></label>
+            <select>
+              <option value="">Select one</option>
+              <option>Pre-revenue</option>
+              <option>Under $50,000</option>
+              <option>$50,000 to $250,000</option>
+              <option>$250,000 to $1M</option>
+              <option>Over $1M</option>
+            </select>
+          </div>
+        </div>
+        <div class="radio-group">
+          <div class="radio-label">What will you use the funding for? <span class="req">*</span></div>
+          <div class="radio-options" id="useGroup">
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="startup"><div class="radio-dot"></div>Startup costs</label>
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="equipment"><div class="radio-dot"></div>Equipment</label>
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="working"><div class="radio-dot"></div>Working capital</label>
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="growth"><div class="radio-dot"></div>Growth and expansion</label>
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="refi"><div class="radio-dot"></div>Refinance existing debt</label>
+            <label class="radio-opt" onclick="selectRadio(this,'use')"><input type="radio" name="use" value="other"><div class="radio-dot"></div>Other</label>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="goStep(1)">Back</button>
+          <button class="btn-next" onclick="goStep(3)">Continue to final step</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Credit and submit -->
+      <div class="form-step" id="step3">
+        <div class="radio-group">
+          <div class="radio-label">Your personal credit score range <span class="req">*</span></div>
+          <div class="radio-options" id="creditGroup">
+            <label class="radio-opt" onclick="selectRadio(this,'credit')"><input type="radio" name="credit" value="500"><div class="radio-dot"></div>Below 550</label>
+            <label class="radio-opt" onclick="selectRadio(this,'credit')"><input type="radio" name="credit" value="580"><div class="radio-dot"></div>550 to 620</label>
+            <label class="radio-opt" onclick="selectRadio(this,'credit')"><input type="radio" name="credit" value="650"><div class="radio-dot"></div>620 to 680</label>
+            <label class="radio-opt" onclick="selectRadio(this,'credit')"><input type="radio" name="credit" value="700"><div class="radio-dot"></div>680 to 750</label>
+            <label class="radio-opt" onclick="selectRadio(this,'credit')"><input type="radio" name="credit" value="750p"><div class="radio-dot"></div>750 and above</label>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>State <span class="req">*</span></label>
+            <select>
+              <option value="">Select state</option>
+              <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+              <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+              <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+              <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+              <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+              <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+              <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+              <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+              <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+              <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+              <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+              <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+              <option>Wisconsin</option><option>Wyoming</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Industry <span class="req">*</span></label>
+            <select>
+              <option value="">Select industry</option>
+              <option>Retail</option>
+              <option>Food and beverage</option>
+              <option>Healthcare</option>
+              <option>Construction</option>
+              <option>Technology</option>
+              <option>Professional services</option>
+              <option>Manufacturing</option>
+              <option>Transportation</option>
+              <option>Real estate</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row single">
+          <div class="field">
+            <label>Anything else we should know?</label>
+            <textarea placeholder="Tell us about your business, your goals, or any context that might help us find the right funding match for you."></textarea>
+          </div>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back-form" onclick="goStep(2)">Back</button>
+          <button class="btn-next" onclick="submitForm()">Submit application</button>
+        </div>
+        <div class="form-security">
+          <svg viewBox="0 0 12 14"><path d="M2 6V4a4 4 0 018 0v2"/><rect x="1" y="6" width="10" height="7" rx="2"/></svg>
+          Your information is encrypted and secure. No credit check on submission.
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-state" id="successState">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div class="success-title">Application received</div>
+      <div class="success-sub">We will review your details and be in touch within 24 to 48 hours with funding options that fit your business.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RATES STRIP -->
+<div class="rates-strip">
+  <div class="rate-item">
+    <div class="rate-val">24h</div>
+    <div class="rate-label">Decision turnaround for most applications</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-val">$5K+</div>
+    <div class="rate-label">Minimum funding available from $5,000</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-val">500+</div>
+    <div class="rate-label">Credit score minimum, no perfect credit needed</div>
+  </div>
+  <div class="rate-item">
+    <div class="rate-val">5 days</div>
+    <div class="rate-label">Average time from approval to funds in account</div>
+  </div>
+</div>
+
+<!-- WHY THIS WORKS -->
+<div class="why-section">
+  <div class="why-eyebrow">Why One Click Advisor funding</div>
+  <div class="why-title">Built for businesses<br>banks <em>turn away</em></div>
+  <div class="why-sub">Traditional lenders use rigid criteria designed for large, established businesses. Our funding partners specialize in the businesses that do not fit that mold — startups, growth-stage companies, and owners who have hit bumps along the way.</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-card-title">Credit flexibility</div>
+      <div class="why-card-desc">We work with lenders who look at the full picture of your business, not just a credit score. Scores from 500 and above are considered.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-card-title">Startup-friendly</div>
+      <div class="why-card-desc">Many programs do not require years of operating history. Pre-revenue and early-stage businesses can qualify based on the strength of the opportunity.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-card-title">Multiple funding types</div>
+      <div class="why-card-desc">Term loans, revenue-based financing, lines of credit, equipment financing, and SBA alternatives. We match you to the right structure, not just any loan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT IS FOR -->
+<div class="who-section">
+  <div>
+    <div class="who-eyebrow">Who qualifies</div>
+    <div class="who-title">You may qualify if you have been told no before</div>
+    <div class="who-desc">Our lending partners have helped thousands of business owners access capital after being declined by traditional banks. Here is who we can typically help.</div>
+    <div class="who-list">
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Startups and businesses under 2 years old
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Business owners with credit scores from 500 and above
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Businesses without traditional collateral
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Owners who have been declined at a bank recently
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Seasonal businesses and those with variable cash flow
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 11 11"><path d="M2 5.5L4.5 8L9 3"/></svg></div>
+        Immigrant entrepreneurs and first-time business owners
+      </div>
+    </div>
+  </div>
+  <div class="who-not">
+    <div class="who-not-title">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 6v3M9 12v.5"/></svg>
+      What we cannot help with
+    </div>
+    <div class="who-not-list">
+      <div class="who-not-item">
+        <div class="cross-icon"><svg viewBox="0 0 9 9"><path d="M2 2l5 5M7 2L2 7"/></svg></div>
+        Businesses outside the United States
+      </div>
+      <div class="who-not-item">
+        <div class="cross-icon"><svg viewBox="0 0 9 9"><path d="M2 2l5 5M7 2L2 7"/></svg></div>
+        Personal loans or consumer financing
+      </div>
+      <div class="who-not-item">
+        <div class="cross-icon"><svg viewBox="0 0 9 9"><path d="M2 2l5 5M7 2L2 7"/></svg></div>
+        Real estate investment or fix-and-flip projects
+      </div>
+      <div class="who-not-item">
+        <div class="cross-icon"><svg viewBox="0 0 9 9"><path d="M2 2l5 5M7 2L2 7"/></svg></div>
+        Businesses in active bankruptcy proceedings
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <h2>Ready to hear <em>yes?</em></h2>
+  <p>Apply in 4 minutes. No credit check on submission. A funding specialist will be in touch within 24 hours.</p>
+  <a href="#formPanel" class="btn-apply-big">Start your application</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="/" class="footer-logo">
+    <div class="footer-mark"><svg viewBox="0 0 13 13"><path d="M2 7L5.5 10.5L11 3.5"/></svg></div>
+    <span class="footer-name">oneclickadvisor.com</span>
+  </a>
+  <div class="footer-links">
+    <a href="/privacy-policy">Privacy</a>
+    <a href="/refund-policy">Refund policy</a>
+    <a href="/how-we-fund-our-services/">Affiliate disclosure</a>
+    <a href="/contact-us">Contact</a>
+  </div>
+</footer>
+
+<script>
+  let currentStep = 1;
+
+  function goStep(n) {
+    document.getElementById('step' + currentStep).classList.remove('visible');
+    document.getElementById('dot' + currentStep).classList.remove('active');
+    document.getElementById('dot' + currentStep).classList.add('done');
+
+    currentStep = n;
+    document.getElementById('step' + currentStep).classList.add('visible');
+    document.getElementById('dot' + currentStep).classList.add('active');
+
+    if (n < 3) {
+      document.getElementById('dot' + (n > 1 ? n : 1)).classList.remove('done');
+    }
+
+    document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function submitForm() {
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successState').classList.add('visible');
+    document.getElementById('dot1').classList.add('done');
+    document.getElementById('dot2').classList.add('done');
+    document.getElementById('dot3').classList.add('done');
+    document.getElementById('dot3').classList.remove('active');
+    document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectRadio(el, name) {
+    document.querySelectorAll('input[name="' + name + '"]').forEach(r => {
+      r.closest('.radio-opt').classList.remove('selected');
+    });
+    el.classList.add('selected');
+  }
+
+  function updateRange(input, outputId, prefix, suffix) {
+    const val = parseInt(input.value);
+    let display;
+    if (val >= 1000000) {
+      display = prefix + (val / 1000000).toFixed(1) + 'M' + suffix;
+    } else if (val >= 1000) {
+      display = prefix + val.toLocaleString() + suffix;
+    } else {
+      display = prefix + val + suffix;
+    }
+    document.getElementById(outputId).textContent = display;
+  }
+
+  document.querySelectorAll('.radio-opt').forEach(opt => {
+    opt.addEventListener('click', function() {
+      const name = this.querySelector('input[type="radio"]').name;
+      document.querySelectorAll('input[name="' + name + '"]').forEach(r => {
+        r.closest('.radio-opt').classList.remove('selected');
+      });
+      this.classList.add('selected');
+    });
+  });
+</script>
+
+</body>
+</html>
